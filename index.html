@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ComicLingo — Terjemahkan dan Typeset Komik Langsung di Browser</title>
+  <meta name="description" content="ComicLingo adalah editor web untuk menerjemahkan dan typesetting manga, manhwa, dan komik. Deteksi balon, bersihkan teks, atur tipografi, dan ekspor chapter langsung di browser.">
+  <meta name="keywords" content="ComicLingo, editor terjemahan komik, typesetting manga, scanlation online, terjemah manhwa, deteksi balon komik, inpainting komik, alat web scanlation">
+  <meta name="author" content="ComicLingo">
+  <meta name="theme-color" content="#1a1a1a">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="ComicLingo">
+  <meta property="og:title" content="ComicLingo — Terjemahkan dan Typeset Komik Langsung di Browser">
+  <meta property="og:description" content="Satu kanvas di browser untuk deteksi balon, pembersihan artwork, terjemahan halaman penuh, dan typesetting komik berbahasa Indonesia.">
+  <meta property="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a1a1a'/%3E%3Cpath d='M6 8h20v13H14l-6 5v-5H6z' fill='none' stroke='%23007aff' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M11 14h10M11 17.5h6' stroke='%23fdfcfc' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "ComicLingo",
+    "inLanguage": "id",
+    "description": "Alat penerjemahan dan typesetting komik, manga, manhwa, serta webtoon berbasis web."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "id",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Apakah ComicLingo berbasis web?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ya. ComicLingo berjalan langsung di browser dan menggunakan API cloud untuk terjemahan, sehingga memerlukan koneksi internet. Tidak perlu memasang apa pun: buka halaman editor dari perangkat mana pun dan proyekmu tetap tersedia."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Format file apa saja yang didukung?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ComicLingo membuka folder gambar (PNG, JPG, WEBP), .cbz, .cbr, .zip, dan PDF. Kamu bisa menyimpan proyek agar semua layer tetap bisa diedit, atau mengekspor chapter selesai siap terbit."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Apakah ada langganan bulanan?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ada paket gratis untuk mencoba alur kerja dasar, serta opsi langganan bagi penerjemah dan tim scanlation yang membutuhkan kuota pemrosesan dan kolaborasi lebih besar. Kamu bisa mulai tanpa kartu kredit."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Apakah mendukung teks vertikal dan layout kanan-ke-kiri?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ya. ComicLingo mendukung teks vertikal untuk manga, arah baca kanan-ke-kiri, preset tipografi, outline, serta layout horizontal untuk manhwa dan webtoon."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Layanan API cloud apa yang didukung?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Hubungkan kunci API sendiri untuk Gemini, OpenAI, OpenRouter, OpenCode Go, atau DeepL. Deteksi balon, inpainting, dan terjemahan dapat diatur secara terpisah di pengaturan."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Apakah ComicLingo cocok untuk kerja tim scanlation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Cocok. Setiap anggota bisa mengerjakan proyek yang sama di browser, memakai preset tipografi bersama, lalu memeriksa hasil di QA Studio sebelum chapter diekspor."
+        }
+      }
+    ]
+  }
+  </script>
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+  <!-- 1. NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a class="brand" href="#beranda" aria-label="ComicLingo, kembali ke atas">
+        <svg class="brand-mark" width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M5 7h22v14H14l-6 5v-5H5V7Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M10 13h12M10 17h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">ComicLingo</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Navigasi utama">
+        <a href="#fitur">Fitur</a>
+        <a href="#cara-kerja">Cara Kerja</a>
+        <a href="guides.html">Panduan</a>
+        <a href="docs.html">Dokumentasi</a>
+        <a href="pricing.html">Harga</a>
+        <a href="#ulasan">Ulasan</a>
+        <a href="#faq">FAQ</a>
+        <a href="#mulai">Mulai</a>
+        <a class="btn btn-primary nav-cta" href="#mulai">Coba Gratis</a>
+      </nav>
+
+      <button class="hamburger" id="hamburger" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="konten-utama">
+    <!-- 2. HERO -->
+    <section class="hero section-rails" id="beranda">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> EDITOR KOMIK BERBASIS WEB</p>
+          <h1>Terjemahkan dan Typeset Komik Langsung di Browser</h1>
+          <p class="hero-sub">ComicLingo membantu penerjemah dan tim scanlation mengubah raw manga, manhwa, dan komik ke bahasa Indonesia — deteksi balon, bersihkan teks, atur tipografi, semua dalam satu kanvas.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#mulai">Mulai Gratis</a>
+            <a class="btn btn-outline btn-lg" href="#fitur">Lihat Fitur</a>
+          </div>
+          <ul class="hero-notes" aria-label="Keunggulan singkat">
+            <li>Tanpa instalasi</li>
+            <li>Buka di browser mana pun</li>
+            <li>Satu kanvas untuk seluruh alur</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual reveal" aria-label="Pratinjau kanvas editor ComicLingo">
+          <div class="editor-mockup">
+            <div class="mockup-bar">
+              <div class="mockup-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="mockup-url">comiclingo.id / workspace / bab-12</span>
+              <span class="mockup-live"><i aria-hidden="true"></i> Kanvas aktif</span>
+            </div>
+            <div class="mockup-body">
+              <div class="mockup-tools" aria-hidden="true">
+                <span class="tool is-active">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 7-7 7-7-7 7-7Z"/><path d="M5 20l3-3"/></svg>
+                </span>
+                <span class="tool">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18l5-12 4 8 3-4 4 8H4Z"/></svg>
+                </span>
+                <span class="tool">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="11" rx="8" ry="6"/><path d="M9 17l-2 4 5-3"/></svg>
+                </span>
+                <span class="tool">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h10M4 17h13"/></svg>
+                </span>
+                <span class="tool">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>
+                </span>
+              </div>
+
+              <div class="mockup-stage">
+                <svg class="comic-canvas" viewBox="0 0 400 520" role="img" aria-label="Contoh halaman komik dengan balon teks yang sedang disunting">
+                  <defs>
+                    <pattern id="tone" width="6" height="6" patternUnits="userSpaceOnUse">
+                      <circle cx="1.5" cy="1.5" r="1" fill="#3c3a3a"/>
+                    </pattern>
+                    <pattern id="speed" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+                      <line x1="0" y1="0" x2="0" y2="14" stroke="#2d2c2c" stroke-width="1"/>
+                    </pattern>
+                  </defs>
+                  <rect width="400" height="520" fill="#eae7e2"/>
+                  <rect x="14" y="14" width="372" height="240" fill="url(#speed)" stroke="#1a1a1a" stroke-width="3"/>
+                  <rect x="14" y="264" width="180" height="242" fill="url(#tone)" stroke="#1a1a1a" stroke-width="3"/>
+                  <rect x="204" y="264" width="182" height="242" fill="#dedad4" stroke="#1a1a1a" stroke-width="3"/>
+                  <!-- Siluet tokoh sederhana -->
+                  <path d="M80 254c0-45 22-72 50-72s50 27 50 72Z" fill="#1a1a1a"/>
+                  <circle cx="130" cy="164" r="29" fill="#1a1a1a"/>
+                  <path d="M250 254c0-34 17-54 38-54s38 20 38 54Z" fill="#262525"/>
+                  <circle cx="288" cy="184" r="22" fill="#262525"/>
+                  <path d="M35 490c8-65 42-95 70-95s62 30 70 95Z" fill="#242323"/>
+                  <circle cx="105" cy="374" r="25" fill="#242323"/>
+                  <!-- Balon dialog -->
+                  <ellipse cx="130" cy="82" rx="82" ry="40" fill="#fdfcfc" stroke="#1a1a1a" stroke-width="2.5"/>
+                  <path d="M150 118l-10 22 24-18Z" fill="#fdfcfc" stroke="#1a1a1a" stroke-width="2.5"/>
+                  <text x="130" y="76" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" font-weight="600" fill="#1a1a1a">Kita sampai juga di</text>
+                  <text x="130" y="92" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" font-weight="600" fill="#1a1a1a">stasiun terakhir...</text>
+                  <!-- Balon yang sedang dipilih -->
+                  <path d="M242 348c0-24 22-40 54-40s58 16 58 40-26 42-58 42c-8 0-15-1-21-4l-24 14 8-24c-11-7-17-16-17-28Z" fill="#fdfcfc" stroke="#007aff" stroke-width="2.5"/>
+                  <text x="296" y="346" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" font-weight="600" fill="#1a1a1a">Tunggu! Ada suara</text>
+                  <text x="296" y="361" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" font-weight="600" fill="#1a1a1a">di balik pintu itu!</text>
+                  <rect x="230" y="302" width="132" height="94" fill="none" stroke="#007aff" stroke-width="1.2" stroke-dasharray="4 3"/>
+                  <g fill="#007aff" stroke="#fdfcfc" stroke-width="1">
+                    <rect x="227" y="299" width="6" height="6"/><rect x="358" y="299" width="6" height="6"/>
+                    <rect x="227" y="393" width="6" height="6"/><rect x="358" y="393" width="6" height="6"/>
+                  </g>
+                  <path d="M28 438h148M28 452h112M28 466h134" stroke="#fdfcfc" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+                </svg>
+              </div>
+
+              <div class="mockup-props" aria-hidden="true">
+                <p class="props-title">TIPOGRAFI</p>
+                <div class="prop-row"><span>Preset</span><strong>Comic Sans / Aa</strong></div>
+                <div class="prop-row"><span>Ukuran</span><strong>14 pt</strong></div>
+                <div class="prop-row"><span>Isi balon</span><strong>Solid</strong></div>
+                <div class="prop-row"><span>Outline</span><strong>1,5 px</strong></div>
+                <p class="props-title props-title-gap">LAYER</p>
+                <div class="layer-item is-active">Balon 03 · Dialog</div>
+                <div class="layer-item">Balon 02 · Dialog</div>
+                <div class="layer-item">Bersihkan teks</div>
+                <div class="layer-item">Artwork asli</div>
+              </div>
+            </div>
+            <div class="mockup-status">
+              <span>Hal. 04 / 18</span>
+              <span>6 balon terdeteksi</span>
+              <span class="status-ok">Siap diekspor</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FITUR -->
+    <section class="section section-rails" id="fitur">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-index">01 / <span>FITUR</span></p>
+          <h2>Editor khusus untuk terjemahan dan typesetting komik</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="card feature-card reveal">
+            <div class="card-top">
+              <span class="cell-index">01.1</span>
+              <span class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 17l5-11 5 9 3-5 3 7H4Z"/><circle cx="9" cy="6" r="1.5" fill="currentColor" stroke="none"/><circle cx="14" cy="15" r="1.5" fill="currentColor" stroke="none"/></svg>
+              </span>
+            </div>
+            <h3>Bentuk Vektor</h3>
+            <p>Gambar balon kata, atur node, kurva, dan kontur poligon langsung di kanvas.</p>
+          </article>
+          <article class="card feature-card reveal">
+            <div class="card-top">
+              <span class="cell-index">01.2</span>
+              <span class="card-icon" aria-hidden="true"><span class="icon-aa">Aa</span></span>
+            </div>
+            <h3>Tipografi</h3>
+            <p>Format dialog dengan preset font, warna inline, outline, dan bayangan.</p>
+          </article>
+          <article class="card feature-card reveal">
+            <div class="card-top">
+              <span class="cell-index">01.3</span>
+              <span class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.6 3 2.5 6.5 2.5 10.8c0 2.3 1.2 4.4 3.2 5.9-.4 1.7-1.4 3-1.5 3.1-.1.2 0 .4.2.5.1.1.3.2.5.1 2.5-.5 4.6-1.8 5.9-2.9.7.2 1.4.4 2.2.4 5.4 0 9.5-3.5 9.5-7.1S17.4 3 12 3Z"/></svg>
+              </span>
+            </div>
+            <h3>Isi Balon</h3>
+            <p>Gunakan isian solid, outline, atau balon transparan dengan sampling warna kanvas.</p>
+          </article>
+          <article class="card feature-card reveal">
+            <div class="card-top">
+              <span class="cell-index">01.4</span>
+              <span class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v3h16v-3"/></svg>
+              </span>
+            </div>
+            <h3>Impor &amp; Ekspor</h3>
+            <p>Buka folder, PDF, CBZ, atau CBR. Simpan sebagai proyek atau ekspor chapter jadi.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CARA KERJA -->
+    <section class="section section-alt section-rails" id="cara-kerja">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-index">02 / <span>CARA KERJA</span></p>
+          <h2>Terjemahkan, bersihkan, dan typeset langsung di kanvas</h2>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card reveal">
+            <div class="step-top"><span class="cell-index">02.1</span><span class="step-num" aria-hidden="true">01</span></div>
+            <h3>Deteksi &amp; Terjemahkan</h3>
+            <p>Deteksi balon kata, terjemahkan teks dengan konteks halaman penuh.</p>
+          </article>
+          <article class="step-card reveal">
+            <div class="step-top"><span class="cell-index">02.2</span><span class="step-num" aria-hidden="true">02</span></div>
+            <h3>Bersihkan Artwork</h3>
+            <p>Hapus dialog asli dan bersihkan gambar dengan inpainting.</p>
+          </article>
+          <article class="step-card reveal">
+            <div class="step-top"><span class="cell-index">02.3</span><span class="step-num" aria-hidden="true">03</span></div>
+            <h3>Typeset &amp; Ekspor</h3>
+            <p>Atur tipografi, periksa di QA Studio, ekspor chapter siap terbit.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PERBANDINGAN -->
+    <section class="section section-rails" id="perbandingan">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-index">03 / <span>PERBANDINGAN</span></p>
+          <h2>Dibuat untuk scanlation dan penerjemahan manga</h2>
+        </div>
+        <div class="ledger reveal">
+          <div class="ledger-head">
+            <div class="ledger-head-cell is-traditional">
+              <h3>Tradisional</h3>
+              <p class="ledger-time"><strong>~2–3 jam</strong><span>per chapter</span></p>
+            </div>
+            <div class="ledger-head-cell is-comiclingo">
+              <h3>ComicLingo</h3>
+              <p class="ledger-time"><strong>~30–45 menit</strong><span>per chapter</span></p>
+            </div>
+          </div>
+          <div class="ledger-rows">
+            <div class="ledger-row">
+              <div class="ledger-label"><span class="cell-index">03.1</span><span>Waktu per chapter</span></div>
+              <div class="ledger-cell is-traditional"><span class="mark mark-cross" aria-hidden="true">×</span><span>~2–3 jam</span></div>
+              <div class="ledger-cell is-comiclingo"><span class="mark mark-check" aria-hidden="true">✓</span><span>~30–45 menit</span></div>
+            </div>
+            <div class="ledger-row">
+              <div class="ledger-label"><span class="cell-index">03.2</span><span>Workspace</span></div>
+              <div class="ledger-cell is-traditional"><span class="mark mark-cross" aria-hidden="true">×</span><span>Pindah antar aplikasi OCR, terjemahan, edit gambar</span></div>
+              <div class="ledger-cell is-comiclingo"><span class="mark mark-check" aria-hidden="true">✓</span><span>Deteksi, terjemah, typeset di satu kanvas</span></div>
+            </div>
+            <div class="ledger-row">
+              <div class="ledger-label"><span class="cell-index">03.3</span><span>Pembersihan</span></div>
+              <div class="ledger-cell is-traditional"><span class="mark mark-cross" aria-hidden="true">×</span><span>Redraw screentone manual</span></div>
+              <div class="ledger-cell is-comiclingo"><span class="mark mark-check" aria-hidden="true">✓</span><span>Hapus dialog dengan AI inpainting</span></div>
+            </div>
+            <div class="ledger-row">
+              <div class="ledger-label"><span class="cell-index">03.4</span><span>Terjemahan</span></div>
+              <div class="ledger-cell is-traditional"><span class="mark mark-cross" aria-hidden="true">×</span><span>Satu balon demi satu tanpa konteks</span></div>
+              <div class="ledger-cell is-comiclingo"><span class="mark mark-check" aria-hidden="true">✓</span><span>Terjemah halaman penuh agar konsisten</span></div>
+            </div>
+            <div class="ledger-row">
+              <div class="ledger-label"><span class="cell-index">03.5</span><span>File &amp; Ekspor</span></div>
+              <div class="ledger-cell is-traditional"><span class="mark mark-cross" aria-hidden="true">×</span><span>Unzip manual, rename, repack</span></div>
+              <div class="ledger-cell is-comiclingo"><span class="mark mark-check" aria-hidden="true">✓</span><span>Buka .cbz, .cbr, .zip, .pdf langsung</span></div>
+            </div>
+            <div class="ledger-row">
+              <div class="ledger-label"><span class="cell-index">03.6</span><span>Proofreading</span></div>
+              <div class="ledger-cell is-traditional"><span class="mark mark-cross" aria-hidden="true">×</span><span>Cek manual halaman raw</span></div>
+              <div class="ledger-cell is-comiclingo"><span class="mark mark-check" aria-hidden="true">✓</span><span>Periksa dialog berdampingan di QA Studio</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ULASAN -->
+    <section class="section section-alt section-rails" id="ulasan">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-index">04 / <span>ULASAN</span></p>
+          <h2>Kata penerjemah</h2>
+        </div>
+        <div class="reviews-grid">
+          <article class="card review-card reveal">
+            <div class="review-meta"><span class="cell-index">04.1</span><span>Manhwa</span></div>
+            <blockquote>“Ringan untuk manhwa berwarna, fitur bersih-bersihnya makin rapi. Panel yang ramai pun masih enak diedit.”</blockquote>
+            <footer><strong>Nadia P.</strong><span>Pengguna ComicLingo</span></footer>
+          </article>
+          <article class="card review-card reveal">
+            <div class="review-meta"><span class="cell-index">04.2</span><span>Tim kecil</span></div>
+            <blockquote>“Harga terjangkau, cocok buat tim kecil yang baru mulai rilis chapter tiap minggu. Semua orang bisa masuk ke proyek yang sama.”</blockquote>
+            <footer><strong>Raka M.</strong><span>Pengguna ComicLingo</span></footer>
+          </article>
+          <article class="card review-card reveal">
+            <div class="review-meta"><span class="cell-index">04.3</span><span>Manga</span></div>
+            <blockquote>“Deteksi balonnya akurat dan typesetting cepat. Aku paling suka preset font yang bisa dipakai ulang antar chapter.”</blockquote>
+            <footer><strong>Sari T.</strong><span>Pengguna ComicLingo</span></footer>
+          </article>
+          <article class="card review-card reveal">
+            <div class="review-meta"><span class="cell-index">04.4</span><span>QA</span></div>
+            <blockquote>“QA Studio sangat membantu cari balon yang terlewat sebelum rilis. Tidak perlu lagi buka halaman raw satu per satu.”</blockquote>
+            <footer><strong>Dimas A.</strong><span>Pengguna ComicLingo</span></footer>
+          </article>
+          <article class="card review-card reveal">
+            <div class="review-meta"><span class="cell-index">04.5</span><span>Webtoon</span></div>
+            <blockquote>“Buka file langsung dari browser tanpa repot menyiapkan folder kerja. Alurnya jauh lebih singkat dari biasanya.”</blockquote>
+            <footer><strong>Intan W.</strong><span>Pengguna ComicLingo</span></footer>
+          </article>
+          <article class="card review-card reveal">
+            <div class="review-meta"><span class="cell-index">04.6</span><span>Scanlation</span></div>
+            <blockquote>“Terjemahan per halaman bikin nama tokoh dan gaya bicara tetap konsisten dari awal sampai akhir chapter.”</blockquote>
+            <footer><strong>Bima K.</strong><span>Pengguna ComicLingo</span></footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section class="section section-rails" id="faq">
+      <div class="container faq-layout">
+        <div class="section-head reveal">
+          <p class="section-index">05 / <span>FAQ</span></p>
+          <h2>Pertanyaan Umum</h2>
+        </div>
+        <div class="faq-list reveal">
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-panel-1" id="faq-btn-1">
+              <span class="cell-index">05.1</span>
+              <span class="faq-text">Apakah ComicLingo berbasis web?</span>
+              <span class="faq-toggle" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1" hidden>
+              <p>Ya. ComicLingo berjalan langsung di browser dan menggunakan API cloud untuk terjemahan, sehingga memerlukan koneksi internet. Tidak perlu memasang apa pun: buka halaman editor dari perangkat mana pun, dan proyekmu tetap tersedia.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
+              <span class="cell-index">05.2</span>
+              <span class="faq-text">Format file apa saja yang didukung?</span>
+              <span class="faq-toggle" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2" hidden>
+              <p>ComicLingo membuka folder gambar (PNG, JPG, WEBP), .cbz, .cbr, .zip, dan PDF. Kamu bisa menyimpan proyek agar balon, layer, dan teks tetap dapat diedit, atau mengekspor chapter selesai siap terbit.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
+              <span class="cell-index">05.3</span>
+              <span class="faq-text">Apakah ada langganan bulanan?</span>
+              <span class="faq-toggle" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3" hidden>
+              <p>Ada paket gratis untuk mencoba kanvas dan alur kerja dasar. Untuk kuota pemrosesan dan fitur kolaborasi tim yang lebih besar, tersedia pilihan langganan tanpa kontrak jangka panjang. Kamu bisa mulai tanpa kartu kredit.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-panel-4" id="faq-btn-4">
+              <span class="cell-index">05.4</span>
+              <span class="faq-text">Apakah mendukung teks vertikal dan layout kanan-ke-kiri?</span>
+              <span class="faq-toggle" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4" hidden>
+              <p>Ya. ComicLingo mendukung teks vertikal untuk manga, arah baca kanan-ke-kiri, outline, dan preset tipografi, sekaligus layout horizontal untuk manhwa serta webtoon.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-panel-5" id="faq-btn-5">
+              <span class="cell-index">05.5</span>
+              <span class="faq-text">Layanan API cloud apa yang didukung?</span>
+              <span class="faq-toggle" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5" hidden>
+              <p>Hubungkan kunci API sendiri untuk Gemini, OpenAI, OpenRouter, OpenCode Go, atau DeepL. Deteksi balon, inpainting, dan terjemahan dapat diatur secara terpisah di pengaturan.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-panel-6" id="faq-btn-6">
+              <span class="cell-index">05.6</span>
+              <span class="faq-text">Apakah ComicLingo cocok untuk kerja tim scanlation?</span>
+              <span class="faq-toggle" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faq-panel-6" role="region" aria-labelledby="faq-btn-6" hidden>
+              <p>Cocok. Anggota tim dapat mengerjakan proyek yang sama di browser, berbagi preset tipografi, dan memeriksa dialog berdampingan di QA Studio sebelum chapter diekspor.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CTA AKHIR -->
+    <section class="section section-alt section-rails" id="mulai">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <div class="cta-copy">
+            <p class="section-index">06 / <span>MULAI</span></p>
+            <h2>Gabung komunitas penerjemah ComicLingo</h2>
+            <p>Bagikan preset, laporkan masalah, dan dapatkan bantuan dari sesama penerjemah.</p>
+          </div>
+          <form class="cta-form" id="signup-form" novalidate>
+            <label class="sr-only" for="signup-email">Alamat email</label>
+            <input id="signup-email" name="email" type="email" placeholder="nama@email.com" autocomplete="email" required>
+            <button class="btn btn-primary btn-lg" type="submit">Mulai Gratis</button>
+            <p class="form-note" id="form-note" role="status" aria-live="polite">Gratis untuk mencoba. Tanpa kartu kredit.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. FOOTER -->
+  <footer class="footer" id="kontak">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">ComicLingo</span>
+        <p>Alat penerjemahan dan typesetting komik langsung di browser.</p>
+      </div>
+      <nav class="footer-links" aria-label="Navigasi footer">
+        <a href="#fitur">Fitur</a>
+        <a href="#cara-kerja">Cara Kerja</a>
+        <a href="guides.html">Panduan</a>
+        <a href="docs.html">Dokumentasi</a>
+        <a href="pricing.html">Harga</a>
+        <a href="#faq">FAQ</a>
+        <a href="mailto:halo@comiclingo.id">Kontak</a>
+      </nav>
+      <p class="copyright">© <span id="year">2026</span> ComicLingo. Seluruh hak cipta dilindungi.</p>
+    </div>
+  </footer>
+</body>
+</html>
